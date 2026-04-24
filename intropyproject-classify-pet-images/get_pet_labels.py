@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # */AIPND-revision/intropyproject-classify-pet-images/get_pet_labels.py
 #                                                                             
-# PROGRAMMER: 
-# DATE CREATED:                                  
+# PROGRAMMER: David Ogbiko
+# DATE CREATED: 24th of April, 2026
 # REVISED DATE: 
 # PURPOSE: Create the function get_pet_labels that creates the pet labels from 
 #          the image's filename. This function inputs: 
@@ -42,4 +41,14 @@ def get_pet_labels(image_dir):
     """
     # Replace None with the results_dic dictionary that you created with this
     # function
-    return None
+    results_dic = dict()
+    pets = listdir(image_dir)
+    for pet in pets:
+        pet_lower = pet.lower()
+        split_pet = pet_lower.split("_")
+        labels = ""
+        for words in split_pet:
+            if words.isalpha():
+                labels += words + " "
+        results_dic[pet] = [labels.strip()]
+    return results_dic
